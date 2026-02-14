@@ -1,46 +1,48 @@
-# Hydrogen Engine AI Analysis
+# Mechanical Simulation Analysis: Hydrogen & Pentanal
 
-This project analyzes the combustion stability and knocking characteristics of a Hydrogen-enriched Diesel engine using Machine Learning.
+This repository contains AI-driven analysis for two distinct alternative fuel studies: **Hydrogen-Enriched Diesel** and **Diesel-Pentanol Blends**.
 
-## 📌 Project Overview
-The system ingests raw cylinder pressure data from experimental runs, applies advanced signal processing (Savitzky-Golay smoothing) to filter sensor noise, and uses an **XGBoost Regressor** to predict the onset of engine knocking (ROPR > 27 bar/deg).
+## 1. Hydrogen Engine Analysis
+**Objective**: Predict the onset of engine knocking in a Hydrogen-enriched Diesel engine.
 
-It includes a dual-model approach:
-1.  **XGBoost**: For high-accuracy interpolation within the experimental range (H0-H35).
-2.  **Polynomial Regression**: For physical extrapolation to pure Hydrogen (H100).
+- **Main Script**: `hydrogen_prediction_model.py`
+- **Data**: `Data_Hydrogen/` (Runs 1-8)
+- **Methodology**:
+    - **Signal Processing**: Window-51 Savitzky-Golay smoothing to filter sensor noise.
+    - **Models**:
+        - **XGBoost**: For accurate interpolation (H0-H35).
+        - **Polynomial Regression**: For physical extrapolation to H100.
+- **Key Finding**: Knocking intensity increases linearly with load. Pure Hydrogen (H100) is predicted to cause extreme knocking (>80 bar/deg ROPR).
+- **Outputs**: See `Graphs/Hydrogen_Final/`.
 
-## 📂 Project Structure
-- `hydrogen_prediction_model.py`: **Main Script**. Runs the full pipeline (Data Loading $\to$ Training $\to$ Plotting).
-- `Data_Hydrogen/`: Contains the raw Excel experimental files (`Run 1.xlsx` through `Run 8.xlsx`).
-- `Graphs/Hydrogen_Final/`: Outputs of the analysis, including:
-    - `final_prediction_H100.png`: The Knock Intensity forecast constant to H100.
-    - `load_hydrogen_contour.png`: Heatmap showing the high-risk zones (High Load + High H2).
+## 2. Diesel-Pentanol Analysis
+**Objective**: Optimize Diesel-Pentanol blends for Performance (BTE) and Emissions (NOx, Smoke).
 
-## 🚀 Quick Start
+- **Main Analysis**: `diesel_pentanol_ai.ipynb` (Jupyter Notebook)
+- **Data**: `Data_Pentanal/`
+- **Methodology**:
+    - **Models**: XGBoost Regressors for BTE, NOx, Smoke, etc.
+    - **Optimization**: Differential Evolution to find the optimal blend ratio.
+- **Outputs**: See `Reports/` and `TrainedModels/`.
 
-### 1. Install Dependencies
-Ensure you have Python installed, then run:
+## 🚀 Usage
+
+### Dependencies
 ```bash
-pip install pandas numpy xgboost matplotlib scipy scikit-learn openpyxl
+pip install pandas numpy xgboost matplotlib scipy scikit-learn openpyxl jupyter
 ```
 
-### 2. Run the Analysis
-Execute the main script:
+### Running the Analysis
+**For Hydrogen:**
 ```bash
 python hydrogen_prediction_model.py
 ```
-This will:
-1.  Extract ~44 data points from the raw Run files.
-2.  Train the AI models (Cross-Validation Score will be displayed).
-3.  Generate all analysis plots in the `Graphs` folder.
 
-## 📊 Key Findings
-- **Baseline Correction**: The raw sensor data contained high-frequency noise. After signal processing, the correct Baseline Diesel ROPR is **~18.3 bar/deg**.
-- **Knocking Limit**: The calibrated safety threshold is **27.4 bar/deg**.
-- **Prediction**:
-    - **H35**: Severe Knocking (ROPR > 40).
-    - **H100**: Extreme Knocking (ROPR > 80+).
-    - **Load Effect**: Knocking intensity increases linearly with Engine Load.
+**For Pentanol:**
+Open `diesel_pentanol_ai.ipynb` in Jupyter Notebook or VS Code to run the interactive analysis.
 
----
-*Ready for GitHub Push.*
+## 📂 Repository Structure
+- `Data_*/`: Raw experimental data.
+- `Graphs/`: Visualizations of combustion and predictions.
+- `Reports/`: Detailed performance reports.
+- `TrainedModels/`: Saved XGBoost models (JSON format).
